@@ -1,0 +1,72 @@
+CREATE TABLE IF NOT EXISTS games (
+  slug TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  category TEXT NOT NULL,
+  description TEXT NOT NULL,
+  controls TEXT NOT NULL DEFAULT '',
+  color TEXT NOT NULL DEFAULT '#7c3aed',
+  model TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS scores (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  player_name TEXT NOT NULL,
+  game_slug TEXT NOT NULL REFERENCES games(slug),
+  score INTEGER NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_scores_game_score ON scores (game_slug, score DESC);
+CREATE INDEX IF NOT EXISTS idx_scores_score ON scores (score DESC);
+
+INSERT OR REPLACE INTO games (slug, title, category, description, controls, color, model, sort_order) VALUES
+  ('snake-classic', 'Snake Classic', 'Monochrome', 'The first phone snake. Eat, grow, do not bite yourself.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#34d399', 'Nokia 6110 / 3210', 1),
+  ('logic-code', 'Logic', 'Monochrome', 'Crack the secret 4-peg colour code in 10 guesses.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#a78bfa', 'Nokia 5110', 2),
+  ('rotation', 'Rotation', 'Monochrome', 'Rotate blocks of four numbers back into order.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#22d3ee', 'Nokia 3210', 3),
+  ('snake-ii', 'Snake II', 'Monochrome', 'Mazes, bonus items and rising speed, 3310 style.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#34d399', 'Nokia 3310', 4),
+  ('space-shooter', 'Space Shooter', 'Monochrome', 'Side-scrolling shooter. Blast the waves, dodge the rocks.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#facc15', 'Nokia 3310', 5),
+  ('bantumi', 'Bantumi', 'Monochrome', 'Mancala against the phone. Collect the most seeds.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#f97316', 'Nokia 3310', 6),
+  ('pairs-memory', 'Pairs Memory', 'Monochrome', 'Flip cards and match all the pairs from memory.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#fb7185', 'Nokia 3310', 7),
+  ('bumper', 'Bumper', 'Monochrome', 'Pinball on a tiny screen. Keep the ball alive.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#22d3ee', 'Nokia 3410', 8),
+  ('link5', 'Link5', 'Monochrome', 'Drop tokens and link five in a row before the phone.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#a78bfa', 'Nokia 3410', 9),
+  ('munkikis-castles', 'Munkiki''s Castles', 'Monochrome', 'Grid castle adventure. Grab keys, dodge guards, escape.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#facc15', 'Nokia 3410', 10),
+  ('nature-park', 'Nature Park', 'Monochrome', 'Guide animals to water while avoiding the ranger.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#34d399', 'Nokia 5510', 11),
+  ('millennium-mission', 'Millennium Mission', 'Monochrome', 'Top-down mission shooter. Clear each room of bots.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#fb7185', 'Nokia 5510', 12),
+  ('canal-control', 'Canal Control', 'Monochrome', 'Rotate canal pieces so water flows to the field.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#22d3ee', 'Nokia 3410 / 3510', 13),
+  ('mobile-soccer', 'Mobile Soccer', 'Monochrome', 'Tiny football. Dribble past defenders and score.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#34d399', 'Nokia 3510i', 14),
+  ('space-impact-ii', 'Space Impact II', 'Monochrome', 'Harder shooter mode with a boss ship at the end.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#f97316', 'Nokia 3510', 15),
+  ('kart-racing', 'Kart Racing', 'Monochrome', 'Kart laps against the clock, dodge the cones.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#facc15', 'Nokia 3510', 16),
+  ('dance-music', 'Dance 2 Music', 'Monochrome', 'Hit the arrows on the beat of the beeps.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#fb7185', 'Nokia 3510', 17),
+  ('snake-xenzia', 'Snake Xenzia', 'Ultrabasic', 'Colour snake with special fruit and obstacles.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#34d399', 'Nokia 1110 / 1600', 18),
+  ('pocket-carrom', 'Pocket Carrom', 'Ultrabasic', 'Flick the striker and pocket the carrom coins.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#facc15', 'Nokia 1110 / 1600', 19),
+  ('dice-games', 'Dice Games', 'Ultrabasic', 'Roll five dice, hold the good ones, chase combos.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#e2e8f0', 'Nokia 1110 / 1600', 20),
+  ('cricket-cup', 'Cricket Cup', 'Ultrabasic', 'Timing batting. Smash fours and sixes, guard your wicket.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#34d399', 'Nokia 1110 / 1600', 21),
+  ('soccer-league', 'Soccer League', 'Ultrabasic', 'Penalty shootout. Aim, shoot, beat the keeper.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#22d3ee', 'Nokia 1600', 22),
+  ('rapid-roll', 'Rapid Roll', 'Ultrabasic', 'Fall from platform to platform, never touch the spikes.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#fb7185', 'Nokia 1112 / 1600', 23),
+  ('adventure-quiz', 'Adventure Quiz', 'Ultrabasic', 'General knowledge quiz trek, 10 questions.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#a78bfa', 'Nokia 1600', 24),
+  ('bounce', 'Bounce', 'Series 40', 'Roll the red ball through the hoops to the exit.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#ef4444', 'Nokia 6610 / 7210', 25),
+  ('triple-pop', 'Triple Pop', 'Series 40', 'Swap gems, match three, pop them before time runs out.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#fb7185', 'Nokia 7210 / 7250', 26),
+  ('beach-rally', 'Beach Rally', 'Series 40', 'Top-down beach racing. Dodge cars, grab flags.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#f97316', 'Nokia 6610', 27),
+  ('beach-rally-ii', 'Beach Rally II', 'Series 40', 'Faster rally mode with a winding beach track.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#facc15', 'Nokia 6230', 28),
+  ('bowling', 'Bowling', 'Series 40', 'Aim, set power, knock down all ten pins.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#e2e8f0', 'Nokia 6610', 29),
+  ('golf', 'Golf', 'Series 40', 'Mini golf, three holes, fewest strokes wins.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#34d399', 'Nokia 6230', 30),
+  ('puzzle-chess', 'Puzzle Chess', 'Series 40', 'Knight puzzle. Capture every pawn in limited moves.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#a78bfa', 'Nokia 6230', 31),
+  ('phantom-spider', 'Phantom Spider', 'Series 40', 'Climb the web, catch flies, dodge the phantom.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#94a3b8', 'Nokia 5100', 32),
+  ('club-pinball', 'Club Pinball', 'Series 40', 'Colour pinball table with ramps and targets.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#22d3ee', 'Nokia 5100 / 6100', 33),
+  ('solitaire', 'Solitaire', 'Series 40', 'Klondike patience, simplified for the keypad.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#34d399', 'Nokia 6230i', 34),
+  ('street-racer', 'Street Racer', 'Series 40', 'Night street racing through traffic.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#f97316', 'Nokia 3220', 35),
+  ('backgammon', 'Backgammon', 'Series 40', 'Race your checkers home against the phone.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#facc15', 'Nokia 6230', 36),
+  ('trail-biker', 'Trail Biker', 'Series 40', 'Hill-climb biking. Balance, jump, do not flip.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#fb7185', 'Nokia 6610', 37),
+  ('opposite', 'Opposite', 'Series 40', 'Reversi. Flip the board to your colour.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#34d399', 'Nokia 6230i', 38),
+  ('sky-diver', 'Sky Diver', 'Series 40', 'Freefall, dodge planes, open the parachute in time.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#22d3ee', 'Nokia 3220', 39),
+  ('adventure-race', 'Adventure Race', 'Series 40', 'Run, jump and swim through the adventure course.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#f97316', 'Nokia 3220', 40),
+  ('sudoku', 'Sudoku', 'Later Phones', 'Classic 9x9 number puzzle, easy grid.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#e2e8f0', 'Nokia X2-00', 41),
+  ('city-bloxx', 'City Bloxx', 'Later Phones', 'Stack swinging blocks into the tallest tower.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#facc15', 'Nokia X2-00', 42),
+  ('diamond-rush', 'Diamond Rush', 'Later Phones', 'Explore the temple grid, collect diamonds, escape.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#22d3ee', 'Nokia X2-00', 43),
+  ('brain-champion', 'Brain Champion', 'Later Phones', 'Maths and logic brain training rounds.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#a78bfa', 'Nokia X2-00', 44),
+  ('snake-iii', 'Snake III', 'Later Phones', 'Colour snake with levels, walls and bonus stars.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#34d399', 'Nokia X2-00', 45),
+  ('bounce-tales', 'Bounce Tales', 'Later Phones', 'Story bounce mode. Change shape, solve the level.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#ef4444', 'Nokia 5130 / X2-00', 46),
+  ('blockd', 'Block''d', 'Later Phones', 'Slide the red block out of the jammed board.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#fb7185', 'Nokia X2-00', 47),
+  ('rally-3d', 'Rally 3D', 'Later Phones', 'Pseudo-3D rally driving, simplified.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#f97316', 'Nokia X2-00', 48),
+  ('dance-delight', 'Dance Delight', 'Later Phones', 'Dance floor rhythm mode with combo scoring.', 'Keypad 2/4/6/8 + OK, or arrows + space', '#fb7185', 'Nokia 6300', 49);

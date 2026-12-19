@@ -1,0 +1,1 @@
+{"description":"GameBangla - free browser games with a leaderboard","name":"gamebangla","private":true,"scripts":{"db-migrate":"npx wrangler d1 migrations apply gamebangla-db --remote","deploy":"npx wrangler pages deploy public --project-name gamebangla","dev":"npx wrangler pages dev public"},"version":"1.0.0"}

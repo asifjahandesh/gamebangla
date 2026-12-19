@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameBangla - Classic Phone Games</title>
+<meta name="description" content="GameBangla - classic phone games Snake Classic, Space Shooter, Bantumi and Pairs Memory, free in your browser with a leaderboard.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="GameBangla home">
+    <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><rect x="3" y="13" width="42" height="24" rx="12" fill="#7c3aed"/><rect x="13" y="22" width="4" height="8" rx="1" fill="#fff"/><rect x="11" y="24" width="8" height="4" rx="1" fill="#fff"/><circle cx="32" cy="23" r="2.6" fill="#22d3ee"/><circle cx="38" cy="28" r="2.6" fill="#facc15"/><circle cx="30" cy="29" r="2.6" fill="#fb7185"/></svg>
+    <span>Game<em>Bangla</em></span>
+  </a>
+  <nav>
+    <a href="#games">Games</a>
+    <a href="#play">Play</a>
+    <a href="#leaderboard">Leaderboard</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="tag">Classic phone games from every era - no download</p>
+      <h1>Purano phone er khela,<br>ekhon browser e.</h1>
+      <p class="sub">Snake, Bounce, Bantumi, Space Shooter and many more from the old button phones, recreated for your browser - LCD screen, chunky pixels, beep sounds and all. Filter by era, beat your best score, and put your name on the leaderboard.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#play">Play now</a>
+        <a class="btn ghost" href="#leaderboard">See top players</a>
+      </div>
+      <div class="stats">
+        <div><strong id="stat-games">49</strong><span>Games</span></div>
+        <div><strong id="stat-scores">-</strong><span>Scores saved</span></div>
+        <div><strong>100%</strong><span>Free</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 320 260">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+        <rect x="30" y="60" width="260" height="150" rx="75" fill="url(#g1)" opacity="0.95"/>
+        <rect x="88" y="112" width="16" height="48" rx="4" fill="#fff"/>
+        <rect x="72" y="128" width="48" height="16" rx="4" fill="#fff"/>
+        <circle cx="216" cy="116" r="14" fill="#facc15"/>
+        <circle cx="252" cy="142" r="14" fill="#fb7185"/>
+        <circle cx="206" cy="158" r="14" fill="#34d399"/>
+        <circle cx="160" cy="40" r="7" fill="#22d3ee"/>
+        <circle cx="52" cy="34" r="5" fill="#facc15"/>
+        <circle cx="282" cy="42" r="6" fill="#fb7185"/>
+        <path d="M70 232 l14 -18 l14 18 l-14 8 z" fill="#facc15"/>
+        <path d="M238 236 l10 -14 l10 14 l-10 6 z" fill="#22d3ee"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="games" class="section">
+    <div class="section-head">
+      <h2>Game catalog</h2>
+      <p>Search a game or filter by category.</p>
+    </div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search games..." aria-label="Search games">
+      <div class="chips" id="chips">
+        <button class="chip active" data-cat="all">All</button>
+        <button class="chip" data-cat="Monochrome">Monochrome</button>
+        <button class="chip" data-cat="Ultrabasic">Ultrabasic</button>
+        <button class="chip" data-cat="Series 40">Series 40</button>
+        <button class="chip" data-cat="Later Phones">Later Phones</button>
+      </div>
+    </div>
+    <div class="grid" id="catalog"><p class="muted">Loading games...</p></div>
+  </section>
+
+  <section id="play" class="section">
+    <div class="section-head">
+      <h2>Play</h2>
+      <p id="play-hint">Choose a game below and press start.</p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="stage-wrap">
+      <div class="stage-head">
+        <div><h3 id="stage-title">Snake</h3><p id="stage-desc" class="muted"></p></div>
+        <div class="score-box"><span>Score</span><strong id="live-score">0</strong></div>
+      </div>
+      <div id="stage" class="stage"></div>
+      <div class="stage-actions">
+        <button class="btn primary" id="start-btn">Start game</button>
+        <span class="muted" id="stage-status"></span>
+      </div>
+      <form id="submit-box" class="submit-box" hidden>
+        <div>
+          <strong id="final-text">Game over</strong>
+          <p class="muted">Save this score to the leaderboard.</p>
+        </div>
+        <input id="player-name" maxlength="20" placeholder="Your name" aria-label="Your name" required>
+        <button class="btn primary" type="submit">Save score</button>
+        <span class="muted" id="submit-status"></span>
+      </form>
+    </div>
+  </section>
+
+  <section id="leaderboard" class="section">
+    <div class="section-head">
+      <h2>Leaderboard</h2>
+      <p>Top scores from players, saved in the database.</p>
+    </div>
+    <div class="toolbar">
+      <select id="board-filter" aria-label="Filter leaderboard by game">
+        <option value="">All games</option>
+      </select>
+      <button class="btn ghost" id="board-refresh" type="button">Refresh</button>
+    </div>
+    <div class="board">
+      <table>
+        <thead><tr><th>#</th><th>Player</th><th>Game</th><th>Score</th><th>Date</th></tr></thead>
+        <tbody id="board-body"><tr><td colspan="5" class="muted">Loading scores...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>GameBangla</strong> - khelar jonno banano, shobar jonno free.</p>
+  <p class="muted">Fan recreations inspired by classic phone games. Not affiliated with Nokia. Built with Cloudflare Pages and D1 database.</p>
+</footer>
+<script src="core.js"></script>
+<script src="games-mono.js"></script>
+<script src="games-ultra.js"></script>
+<script src="games-color.js"></script>
+<script src="games-later.js"></script>
+</body>
+</html>

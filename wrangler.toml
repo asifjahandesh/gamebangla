@@ -1,0 +1,9 @@
+name = "gamebangla"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-19"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gamebangla-db"
+database_id = "e0da6eca-80d9-4423-bfb9-7ef8b95824a9"
+migrations_dir = "migrations"
